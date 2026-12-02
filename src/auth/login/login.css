@@ -1,0 +1,62 @@
+.form-control {
+  border-radius: 4px;
+}
+
+.w-30 {
+  width: 30%;
+}
+
+.w-40 {
+  width: 40%;
+}
+
+.loginbox {
+  margin-top: 20vh;
+
+  border-radius: 5px;
+}
+
+.btn {
+  border-radius: 4px;
+}
+
+.outer-element {
+  width: 100%;
+  background-image: linear-gradient(rgb(124, 155, 124), yellow, white);
+  height: 100%;
+}
+
+.fs-14 {
+  font-size: 14px
+}
+
+.login-main {
+  height: 100vh;
+}
+
+.w-70 {
+  width: 70%;
+}
+
+.w-30 {
+  width: 30%;
+}
+
+.usr {
+  color: #1564a9;
+}
+
+.btn-login {
+  background-color: #1564a9;
+  color: #fff;
+}
+
+.btn-blue:hover,
+.btn-blue:focus,
+.btn-blue:active,
+.btn-blue:focus-visible,
+.btn-blue:first-child:active {
+  color: #FFF;
+  background-color: #6989a5;
+  border-color: #6989a5;
+}
