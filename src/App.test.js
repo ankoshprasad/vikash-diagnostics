@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import Home from './portal/home/Home';
@@ -111,6 +111,30 @@ test('shows diagnostic information and registration links on the home page', () 
   expect(screen.getByRole('link', { name: /create account/i })).toHaveAttribute('href', '/register');
   expect(screen.getAllByRole('link', { name: /admin portal/i }).every(link => link.getAttribute('href') === '/auth/login')).toBe(true);
   expect(screen.getByRole('heading', { name: /start with what matters/i })).toBeInTheDocument();
+});
+
+test('mobile navigation toggle exposes all menu links and closes after navigation', () => {
+  render(
+    <MemoryRouter>
+      <Home />
+    </MemoryRouter>
+  );
+
+  const toggle = screen.getByRole('button', { name: /open navigation menu/i });
+  const navigation = screen.getByRole('navigation', { name: /main navigation/i });
+
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  userEvent.click(toggle);
+  expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  expect(navigation).toHaveClass('is-open');
+  expect(within(navigation).getByRole('link', { name: 'Our tests' })).toBeInTheDocument();
+  expect(within(navigation).getByRole('link', { name: 'About us' })).toBeInTheDocument();
+  expect(within(navigation).getByRole('link', { name: 'Log in' })).toBeInTheDocument();
+  expect(within(navigation).getByRole('link', { name: 'Admin portal' })).toBeInTheDocument();
+  expect(within(navigation).getByRole('link', { name: 'Create account' })).toBeInTheDocument();
+
+  userEvent.click(within(navigation).getByRole('link', { name: 'Our tests' }));
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('shows accessible feedback when administrator credentials are rejected', async () => {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './diagnostics.css';
 
@@ -8,8 +8,12 @@ const tests = [
 	{ name: 'Blood sugar', detail: 'Routine glucose testing for a clearer picture of your health.', price: 'From ₹250' }
 ];
 
-const Home = () => (
-	<div className="diagnostics-site">
+const Home = () => {
+	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const closeMenu = () => setIsMenuOpen(false);
+
+	return (
+		<div className="diagnostics-site">
 		<div className="site-topline">
 			<div className="site-container topline-content">
 				<span>Thoughtful diagnostics. Care you can count on.</span>
@@ -22,12 +26,28 @@ const Home = () => (
 					<span className="brand-mark" aria-hidden="true">V</span>
 					<span>Vikash <strong>Diagnostics</strong><small>CARE IN EVERY RESULT</small></span>
 				</Link>
-				<nav className="site-nav" aria-label="Main navigation">
-					<a href="#services">Our tests</a>
-					<a href="#about">About us</a>
-					<Link className="nav-login" to="/login">Log in</Link>
-					<Link className="nav-login admin-home-link" to="/auth/login">Admin portal</Link>
-					<Link className="button button-primary nav-register" to="/register">Create account</Link>
+				<button
+					className="nav-toggle"
+					type="button"
+					aria-controls="site-primary-navigation"
+					aria-expanded={isMenuOpen}
+					aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+					onClick={() => setIsMenuOpen(open => !open)}
+				>
+					<span aria-hidden="true" />
+					<span aria-hidden="true" />
+					<span aria-hidden="true" />
+				</button>
+				<nav
+					className={`site-nav${isMenuOpen ? ' is-open' : ''}`}
+					id="site-primary-navigation"
+					aria-label="Main navigation"
+				>
+					<a href="#services" onClick={closeMenu}>Our tests</a>
+					<a href="#about" onClick={closeMenu}>About us</a>
+					<Link className="nav-login" to="/login" onClick={closeMenu}>Log in</Link>
+					<Link className="nav-login admin-home-link" to="/auth/login" onClick={closeMenu}>Admin portal</Link>
+					<Link className="button button-primary nav-register" to="/register" onClick={closeMenu}>Create account</Link>
 				</nav>
 			</div>
 		</header>
@@ -111,7 +131,8 @@ const Home = () => (
 				<span>© {new Date().getFullYear()} Vikash Diagnostics</span>
 			</div>
 		</footer>
-	</div>
-);
+		</div>
+	);
+};
 
 export default Home;
