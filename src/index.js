@@ -3,14 +3,16 @@ import ReactDOM from 'react-dom/client';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Login from './auth/login/Login';
 import Auth from './auth/Auth';
-import App from './App';
-import ProtectedRoute from './util/ProtectedRoute';
 import Home from './portal/home/Home';
-import Test from './portal/test/Test';
-import Treatment from './portal/treatmentexpenses/Treatment';
+import Register from './auth/register/Register';
+import PatientLogin from './auth/PatientLogin';
+import Appointment from './portal/appointment/Appointment';
+import PatientProtectedRoute from './util/PatientProtectedRoute';
+import AdminProtectedRoute from './util/AdminProtectedRoute';
+import AdminDashboard from './portal/admin/AdminDashboard';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -20,27 +22,13 @@ root.render(
 				<Route path='/auth' element={<Auth />}>
 					<Route path='login' element={<Login />} />
 				</Route>
-				<Route path="/" element={<App />}>
-					<Route path='/' element={
-						<ProtectedRoute>
-							<Home />
-						</ProtectedRoute>
-					} />
-				</Route>
-				<Route path="/familyexpenses" element={<App />}>
-					<Route path='/familyexpenses' element={
-						<ProtectedRoute>
-							<Test />
-						</ProtectedRoute>
-					} />
-				</Route>
-				<Route path="/treatment" element={<App />}>
-					<Route path='/treatment' element={
-						<ProtectedRoute>
-							<Treatment />
-						</ProtectedRoute>
-					} />
-				</Route>
+				<Route path="/" element={<Home />} />
+				<Route path="/register" element={<Register />} />
+				<Route path="/login" element={<PatientLogin />} />
+				<Route path="/appointments" element={<PatientProtectedRoute><Appointment /></PatientProtectedRoute>} />
+				<Route path="/admin" element={<AdminProtectedRoute><AdminDashboard /></AdminProtectedRoute>} />
+				<Route path="/familyexpenses" element={<Navigate to="/" replace />} />
+				<Route path="/treatment" element={<Navigate to="/" replace />} />
 			</Routes>
 		</BrowserRouter>
 	</React.StrictMode>

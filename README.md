@@ -2,6 +2,51 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Patient portal backend (XAMPP)
+
+The patient portal calls PHP APIs in `C:\xampp\htdocs\authentication` and `C:\xampp\htdocs\treatment`.
+Start Apache and MySQL from the XAMPP Control Panel, then apply the schema migrations once from the repository root:
+
+```powershell
+& 'C:\xampp\mysql\bin\mysql.exe' -u root -e (Get-Content .\database\patient-portal.sql -Raw)
+& 'C:\xampp\mysql\bin\mysql.exe' -u root -e (Get-Content .\database\admin-dashboard.sql -Raw)
+& 'C:\xampp\mysql\bin\mysql.exe' -u root -e (Get-Content .\database\sms-report-delivery.sql -Raw)
+```
+
+The migration creates patient accounts, hashed-token sessions, and appointment records. It also widens the legacy admin password column; the admin password is upgraded to a hash on the next successful admin login.
+
+Run the React app with `npm start` at `http://localhost:3000`. The API supports:
+
+- `POST /authentication/items/register`
+- `POST /authentication/items/login`
+- `GET /authentication/items/me` (Bearer token)
+- `POST /authentication/items/logout` (Bearer token)
+- `POST /treatment/items/appointments` (Bearer token)
+- `POST /authentication/items/admin-login`, `GET /authentication/items/admin-me`, and `POST /authentication/items/admin-logout`
+- `GET /treatment/items/admin-dashboard` (admin Bearer token)
+- `POST /treatment/items/admin-report-upload` and `GET /treatment/items/admin-report?id=<appointmentId>` (admin Bearer token)
+- `POST /authentication/items/sms-consent` (patient Bearer token; records opt-in or withdrawal)
+- `POST /treatment/items/admin-sms-retry` (admin Bearer token)
+- `GET /treatment/items/patient-report?token=<temporaryToken>` (private PDF link; expires after 24 hours)
+
+The old `/authentication/items/read` credential-listing endpoint is disabled. API database settings can be overridden using `VIKASH_DB_HOST`, `VIKASH_DB_USER`, and `VIKASH_DB_PASSWORD`. The default origin allowlist is for local React development; update it in `authentication/config/PatientApi.php` when changing the frontend origin.
+Uploaded reports are restricted to PDF files up to 10 MB and stored outside `htdocs` in `C:\xampp\private\vikash-reports` by default. Override the location with `VIKASH_REPORTS_DIR`.
+On the admin dashboard, select an appointment to enter readings, units, reference ranges, interpretations, report date, and optional remarks for that patient's booked tests. The browser generates the PDF and uploads it through the protected admin report endpoint; there is no manual file-picker upload.
+
+### SMS report links
+
+The system sends an SMS through MSG91 only after the patient explicitly opts in. Existing patients are opted out by default; patients can change or withdraw consent in the appointment portal. The SMS contains a random, expiring link to the private PDF, not the report itself. A new upload or consent withdrawal revokes previous links. Configure these environment variables for the Apache process (never commit or share the API key):
+
+- `VIKASH_MSG91_AUTH_KEY`: MSG91 API key
+- `VIKASH_MSG91_TEMPLATE_ID`: approved MSG91 Flow/DLT template ID with a variable for the report link
+- `VIKASH_PUBLIC_API_URL`: public HTTPS base URL for this PHP API (for example `https://api.example.com`); **do not use localhost**
+- `VIKASH_MSG91_LINK_VARIABLE`: optional template variable key (defaults to `VAR1`)
+- `VIKASH_SMS_COUNTRY_CODE`: optional dialing code (defaults to `91` for the validated Indian patient numbers)
+
+The selected website URL `http://localhost:3000/` is only reachable on the development computer. Before sending SMS, deploy the API to a public HTTPS domain and set `VIKASH_PUBLIC_API_URL` to that API's base address. Register and approve the SMS template with the required Indian DLT details in MSG91, and configure its link placeholder as `VAR1` (or set `VIKASH_MSG91_LINK_VARIABLE` to match). New PDF uploads are texted automatically; admins can retry or resend from appointment details. Live delivery is disabled until MSG91 credentials, an approved template ID, and a public HTTPS API URL are configured.
+
+For production, use HTTPS, a dedicated least-privilege MySQL account, and a production-specific CORS allowlist before exposing these endpoints publicly.
+
 ## Available Scripts
 
 In the project directory, you can run:

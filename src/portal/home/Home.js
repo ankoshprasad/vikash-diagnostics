@@ -1,69 +1,117 @@
-import React, { useState, useEffect } from 'react';
-import { Container } from 'react-bootstrap';
-const events = [
-	"load",
-	"mousemove",
-	"mousedown",
-	"click",
-	"scroll",
-	"keypress",
-  ];
+import React from 'react';
+import { Link } from 'react-router-dom';
+import './diagnostics.css';
 
-const Home = () => {
-	/*
-	1. Home page to get information about Vikash Diagnostics
-2. Registration/Login link to register the patient Name,Mobile number,DOB,Gender,Address,State,City,Pin code.
-3. After Registration user can login using login link or button on home page to book appointment
-4. Once user logged in it will rediredirect to Book appointment page
-5. In Book appointment page user can book blood test appoint by selecting various types of test like B12 test,Vitamin D test,sugar test etc..
-	let timer;
-  
-  // this function sets the timer that logs out the user after 10 secs
-  const handleLogoutTimer = () => {
-	timer = setTimeout(() => {
-	  // clears any pending timer.
-	  resetTimer();
-	  // Listener clean up. Removes the existing event listener from the window
-	  Object.values(events).forEach((item) => {
-		window.removeEventListener(item, resetTimer);
-	  });
-	  // logs out user
-	  logoutAction();
-	}, 10000); // 10000ms = 10secs. You can change the time.
-  };
-  
-  // this resets the timer if it exists.
-  const resetTimer = () => {
-	if (timer) clearTimeout(timer);
-  };
-  
-  // when component mounts, it adds an event listeners to the window
-  // each time any of the event is triggered, i.e on mouse move, click, scroll, keypress etc, the timer to logout user after 10 secs of inactivity resets.
-  // However, if none of the event is triggered within 10 secs, that is app is inactive, the app automatically logs out.
-  useEffect(() => {
-	Object.values(events).forEach((item) => {
-	  window.addEventListener(item, () => {
-		resetTimer();
-		handleLogoutTimer();
-	  });
-	});
-  }, []);
-  
-  // logs out user by clearing out auth token in localStorage and redirecting url to /signin page.
-  const logoutAction = () => {
-	localStorage.clear();
-	window.location.pathname = "auth/login";
-  };
-  
-  return (
-	<React.Fragment>
-		<Container className='py-5'>
-			<h3 className='fw-normal'>Welcome Home.</h3>
-		</Container>
-	</React.Fragment>
-)
-*/
-  };
-  
+const tests = [
+	{ name: 'Vitamin B12', detail: 'Check your B12 levels and support your energy and wellbeing.', price: 'From ₹650' },
+	{ name: 'Vitamin D', detail: 'Understand your vitamin D levels with a simple blood sample.', price: 'From ₹550' },
+	{ name: 'Blood sugar', detail: 'Routine glucose testing for a clearer picture of your health.', price: 'From ₹250' }
+];
+
+const Home = () => (
+	<div className="diagnostics-site">
+		<div className="site-topline">
+			<div className="site-container topline-content">
+				<span>Thoughtful diagnostics. Care you can count on.</span>
+				<span>Mon – Sat &nbsp;·&nbsp; 7:00 AM – 7:00 PM</span>
+			</div>
+		</div>
+		<header className="site-header">
+			<div className="site-container nav-content">
+				<Link className="brand" to="/" aria-label="Vikash Diagnostics home">
+					<span className="brand-mark" aria-hidden="true">V</span>
+					<span>Vikash <strong>Diagnostics</strong><small>CARE IN EVERY RESULT</small></span>
+				</Link>
+				<nav className="site-nav" aria-label="Main navigation">
+					<a href="#services">Our tests</a>
+					<a href="#about">About us</a>
+					<Link className="nav-login" to="/login">Log in</Link>
+					<Link className="nav-login admin-home-link" to="/auth/login">Admin portal</Link>
+					<Link className="button button-primary nav-register" to="/register">Create account</Link>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<section className="hero-section">
+				<div className="site-container hero-grid">
+					<div className="hero-copy">
+						<div className="eyebrow"><span className="eyebrow-dot" /> YOUR HEALTH, IN GOOD HANDS</div>
+						<h1>Answers that help you <em>feel your best.</em></h1>
+						<p className="hero-description">Reliable blood testing, thoughtful service, and clear results — making it easier to take the next step in your health journey.</p>
+						<div className="hero-actions">
+							<Link className="button button-primary" to="/register">Book a test <span aria-hidden="true">→</span></Link>
+							<a className="text-link" href="#about">Get to know us <span aria-hidden="true">↓</span></a>
+						</div>
+						<div className="hero-note"><span className="note-check">✓</span> A simple, patient-first experience from start to finish</div>
+					</div>
+					<div className="hero-art" role="img" aria-label="Illustration of diagnostic test tubes">
+						<div className="art-orbit orbit-one" />
+						<div className="art-orbit orbit-two" />
+						<div className="art-sun" />
+						<div className="art-card">
+							<div className="art-card-top"><span className="art-pulse">✳</span><span>YOUR HEALTH SNAPSHOT</span><span className="art-dots">•••</span></div>
+							<div className="art-chart"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
+							<div className="art-card-bottom"><span>Test insights</span><strong>Clear &amp; considered</strong></div>
+						</div>
+						<div className="tube tube-one"><span /></div>
+						<div className="tube tube-two"><span /></div>
+						<div className="tube tube-three"><span /></div>
+						<div className="art-sticker"><span>✦</span><strong>Care, at<br />every step</strong></div>
+					</div>
+				</div>
+			</section>
+
+			<section className="trust-strip" aria-label="Our commitments">
+				<div className="site-container trust-grid">
+					<div><span className="trust-icon">✳</span><span><strong>Quality you can trust</strong><small>Carefully handled samples</small></span></div>
+					<div><span className="trust-icon">◷</span><span><strong>Convenient appointments</strong><small>Choose a time that suits you</small></span></div>
+					<div><span className="trust-icon">♡</span><span><strong>People-first care</strong><small>Here to make it easier</small></span></div>
+				</div>
+			</section>
+
+			<section className="tests-section" id="services">
+				<div className="site-container">
+					<div className="section-heading">
+						<div><div className="eyebrow">TESTING, MADE SIMPLE</div><h2>Start with what matters.</h2></div>
+						<p>Explore a few of the tests available at Vikash Diagnostics. Our team is here to help you find the right next step.</p>
+					</div>
+					<div className="test-cards">
+						{tests.map((test, index) => (
+							<article className="test-card" key={test.name}>
+								<div className={`test-icon test-icon-${index + 1}`} aria-hidden="true">{['B₁₂', 'D', '◉'][index]}</div>
+								<div className="test-card-content"><span className="test-category">BLOOD TEST</span><h3>{test.name}</h3><p>{test.detail}</p></div>
+								<div className="test-card-bottom"><span>{test.price}</span><Link to="/register" aria-label={`Book ${test.name} test`}>Book test <span aria-hidden="true">↗</span></Link></div>
+							</article>
+						))}
+					</div>
+					<div className="tests-cta"><span>Ready when you are.</span><Link to="/register" className="text-link">Create an account to book <span aria-hidden="true">→</span></Link></div>
+				</div>
+			</section>
+
+			<section className="about-section" id="about">
+				<div className="site-container about-grid">
+					<div className="about-visual"><div className="about-stamp">V<span>✳</span>D</div><div className="about-caption">A little more care<br />in every detail.</div></div>
+					<div className="about-copy">
+						<div className="eyebrow">A LITTLE ABOUT US</div>
+						<h2>Good healthcare starts with listening.</h2>
+						<p>At Vikash Diagnostics, we believe getting a test should feel straightforward and reassuring. We’re here to help you access essential blood tests in a welcoming, respectful environment.</p>
+						<p>From booking your appointment to helping you understand what comes next, our focus is on making each step feel a little simpler.</p>
+						<Link to="/register" className="button button-outline">Plan your visit <span aria-hidden="true">→</span></Link>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer className="site-footer">
+			<div className="site-container footer-content">
+				<Link className="brand footer-brand" to="/"><span className="brand-mark" aria-hidden="true">V</span><span>Vikash <strong>Diagnostics</strong><small>CARE IN EVERY RESULT</small></span></Link>
+				<span>Here for your health, every step of the way.</span>
+				<Link className="footer-admin-link" to="/auth/login">Admin portal</Link>
+				<span>© {new Date().getFullYear()} Vikash Diagnostics</span>
+			</div>
+		</footer>
+	</div>
+);
 
 export default Home;

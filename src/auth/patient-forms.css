@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.patient-page {
+	--patient-ink: #153b35;
+	--patient-muted: #708078;
+	--patient-green: #237b63;
+	min-height: 100vh;
+	background: #f7f8f3;
+	color: var(--patient-ink);
+	font-family: 'DM Sans', sans-serif;
+}
+
+.patient-page .patient-header {
+	min-height: 76px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 max(calc((100vw - 1120px) / 2), 24px);
+	border-bottom: 1px solid #e8eee8;
+	background: #fff;
+}
+
+.patient-page .brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 11px;
+	color: var(--patient-ink);
+	text-decoration: none;
+	font: 500 16px/1.15 Manrope, sans-serif;
+}
+
+.patient-page .brand strong { font-weight: 800; }
+.patient-page .brand small { display: block; margin-top: 5px; color: #7f9b8e; font: 700 8px 'DM Sans', sans-serif; letter-spacing: .17em; }
+.patient-page .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px 13px 13px 4px; background: var(--patient-green); color: #fff; font: 800 20px Manrope, sans-serif; }
+.patient-header-link { color: #718179; font-size: 12px; }
+.patient-header-link a, .form-footnote a, .patient-page-footer a { color: var(--patient-green); text-decoration: none; font-weight: 700; }
+.patient-header-link a { margin-left: 4px; }
+.patient-form-layout { width: min(1120px, calc(100% - 48px)); display: grid; grid-template-columns: .72fr 1.28fr; align-items: start; gap: 38px; margin: 45px auto; }
+.patient-aside { position: sticky; top: 35px; min-height: 500px; overflow: hidden; padding: 39px 31px; border-radius: 12px; background: #e8f1e8; }
+.patient-aside h1, .login-welcome h1 { margin: 18px 0 12px; color: #173d35; font: 600 37px/1.17 Manrope, sans-serif; letter-spacing: -.05em; }
+.patient-aside > p, .login-welcome > p { max-width: 310px; color: #6d8075; font-size: 13px; line-height: 1.8; }
+.aside-points { position: relative; z-index: 1; display: grid; gap: 14px; margin-top: 29px; color: #456b55; font-size: 11px; font-weight: 600; }
+.aside-orbit { position: absolute; right: -39px; bottom: -62px; width: 190px; height: 190px; display: grid; place-items: start; padding: 25px; border: 1px solid rgba(47,113,77,.18); border-radius: 50%; color: #a4c7a6; font-size: 30px; }
+.aside-orbit:after { position: absolute; content: ''; inset: 20px; border: 1px solid rgba(47,113,77,.16); border-radius: 50%; }
+.patient-form-card { padding: 30px; border: 1px solid #e7ece5; border-radius: 12px; background: #fff; box-shadow: 0 12px 40px rgba(27,65,46,.045); }
+.form-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.form-card-heading h2, .login-card h2 { margin: 8px 0 0; color: #173d35; font: 700 24px Manrope, sans-serif; letter-spacing: -.04em; }
+.step-label { padding: 7px 9px; border-radius: 4px; background: #f2f6f1; color: #7a9685; font-size: 8px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
+.patient-page .eyebrow { color: #578673; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+.form-intro { margin: 8px 0 22px; color: #829087; font-size: 11px; line-height: 1.7; }
+.form-intro strong { color: #bc7265; }
+.patient-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 17px; }
+.patient-field { min-width: 0; }
+.patient-field label { display: block; margin-bottom: 6px; color: #354e43; font-size: 10px; font-weight: 700; }
+.required-mark { color: #bb7467; }
+.patient-field .form-control, .patient-field .form-select { min-height: 41px; border-color: #e0e8e0; border-radius: 6px; color: #30493e; font-family: 'DM Sans', sans-serif; font-size: 11px; box-shadow: none; }
+.patient-field textarea.form-control { min-height: 68px; resize: vertical; }
+.patient-field .form-control:focus, .patient-field .form-select:focus { border-color: #76a68a; box-shadow: 0 0 0 3px rgba(80,145,106,.1); }
+.patient-field .form-control::placeholder { color: #a6b0aa; }
+.patient-field .form-control.is-invalid, .patient-field .form-select.is-invalid { border-color: #d3786c; background-image: none; }
+.field-full { grid-column: 1 / -1; }
+.patient-error { display: block; margin-top: 4px; color: #b94d42; font-size: 10px; }
+.patient-help-text { display: block; margin: 6px 28px 0; color: #708078; font-size: 10px; }
+.demo-notice { margin: 18px 0 0; color: #8a968e; font-size: 9px; line-height: 1.6; }
+.patient-submit { width: 100%; margin-top: 15px; border: 0; border-radius: 6px; }
+.patient-page .button-primary { background: var(--patient-green); color: white; }
+.patient-page .button-primary:hover { background: #1c674f; }
+.form-footnote { margin-top: 17px; color: #849087; font-size: 10px; text-align: center; }
+.form-footnote a { margin-left: 3px; }
+.patient-page-footer { width: min(1120px, calc(100% - 48px)); display: flex; justify-content: space-between; margin: 0 auto; padding: 0 0 23px; color: #96a198; font-size: 9px; }
+.patient-page-footer a { font-weight: 600; }
+.login-layout { width: min(970px, calc(100% - 48px)); min-height: calc(100vh - 146px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 65px; margin: 0 auto; padding: 48px 0; }
+.login-welcome { position: relative; min-height: 370px; padding-top: 35px; }
+.login-welcome h1 { max-width: 370px; font-size: 43px; }
+.login-decoration { position: absolute; right: 24px; bottom: 12px; width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; border: 1px solid #cfe0d1; border-radius: 50%; color: #6da281; font-size: 34px; }
+.login-decoration span:nth-child(2) { position: absolute; top: 9px; left: 18px; color: #d2ae6c; font-size: 21px; }
+.login-decoration span:nth-child(3) { position: absolute; right: 8px; bottom: 25px; color: #abcab1; font-size: 28px; }
+.login-card { padding: 34px; }
+.login-card h2 { margin-top: 9px; }
+.login-card form { display: grid; gap: 17px; }
+.login-card .patient-submit { margin-top: 3px; }
+.patient-success, .patient-alert { margin: 0 0 17px; padding: 11px 13px; border-radius: 6px; font-size: 10px; line-height: 1.5; }
+.patient-success { border: 1px solid #d5e9d8; background: #f2faf2; color: #3c754f; }
+.patient-alert { border: 1px solid #f0d7d2; background: #fff7f5; color: #a64e43; }
+.sms-consent-option { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding: 12px; border: 1px solid #e3ebe2; border-radius: 6px; background: #fbfdfb; cursor: pointer; }
+.sms-consent-option input { width: 15px; height: 15px; flex: 0 0 15px; margin: 1px 0 0; accent-color: #237b63; }
+.sms-consent-option strong, .sms-consent-option small { display: block; }
+.sms-consent-option strong { color: #385847; font-size: 10px; }
+.sms-consent-option small { margin-top: 4px; color: #86938a; font-size: 9px; line-height: 1.55; }
+.appointment-consent { margin: 18px 28px 0; }
+.appointment-user { display: flex; align-items: center; gap: 18px; color: #63766b; font-size: 11px; }
+.logout-link { padding: 0; border: 0; background: none; color: #237b63; font: 700 11px 'DM Sans', sans-serif; }
+.booking-layout { width: min(850px, calc(100% - 48px)); margin: 45px auto 55px; }
+.booking-heading { margin-bottom: 26px; }
+.booking-heading h1 { margin: 10px 0 7px; color: #173d35; font: 700 34px Manrope, sans-serif; letter-spacing: -.05em; }
+.booking-heading p { margin: 0; color: #77877e; font-size: 12px; }
+.booking-card { border: 1px solid #e7ece5; border-radius: 12px; background: #fff; box-shadow: 0 12px 40px rgba(27,65,46,.045); }
+.booking-section { padding: 25px 28px; border-bottom: 1px solid #edf1ec; }
+.booking-section-title { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+.section-number { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: #edf5ef; color: #397c5d; font: 700 10px Manrope, sans-serif; }
+.booking-section-title h2 { margin: 0; color: #29473a; font: 700 15px Manrope, sans-serif; }
+.booking-section-title p { margin: 3px 0 0; color: #8a968e; font-size: 10px; }
+.booking-test-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.booking-test-option { min-height: 53px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid #e5ebe4; border-radius: 7px; cursor: pointer; transition: background .15s, border-color .15s; }
+.booking-test-option:hover, .booking-test-option.selected { border-color: #8db89b; background: #f5faf5; }
+.booking-test-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.test-checkmark { width: 17px; height: 17px; display: grid; flex: 0 0 17px; place-items: center; border: 1px solid #cedacf; border-radius: 4px; color: #fff; font-size: 10px; }
+.booking-test-option.selected .test-checkmark { border-color: #378163; background: #378163; }
+.booking-test-name { flex: 1; color: #42584b; font-size: 10px; font-weight: 600; }
+.booking-test-price { color: #809087; font-size: 10px; }
+.booking-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.booking-notes { margin-top: 17px; }
+.booking-notes label span { color: #9aa59e; font-weight: 400; }
+.booking-submit-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 18px 28px; }
+.booking-submit-row > span { color: #89948d; font-size: 9px; }
+.booking-submit-row .button { min-height: 42px; font-size: 10px; }
+.booking-success { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding: 14px 16px; border: 1px solid #d7eadb; border-radius: 8px; background: #f3faf3; }
+.success-check { width: 28px; height: 28px; display: grid; flex: 0 0 28px; place-items: center; border-radius: 50%; background: #dcefe0; color: #31734d; font-weight: 700; }
+.booking-success strong { color: #315d42; font-size: 11px; }
+.booking-success p { margin: 3px 0 0; color: #74867a; font-size: 10px; }
+.booking-success button { margin-left: auto; border: 0; background: transparent; color: #728578; font-size: 19px; }
+
+@media (max-width: 760px) {
+	.patient-page .patient-header { min-height: 68px; padding: 0 18px; }
+	.patient-page .brand { font-size: 13px; }.patient-page .brand-mark { width: 34px; height: 34px; font-size: 17px; }
+	.patient-header-link { font-size: 10px; }
+	.patient-form-layout { width: min(100% - 32px, 560px); grid-template-columns: 1fr; gap: 17px; margin: 20px auto 30px; }
+	.patient-aside { position: relative; top: auto; min-height: 0; padding: 25px 22px; }.patient-aside h1 { max-width: 350px; margin-top: 12px; font-size: 29px; }.patient-aside > p { margin-bottom: 0; font-size: 11px; }.aside-points { display: none; }.aside-orbit { right: -65px; bottom: -93px; }
+	.patient-form-card { padding: 22px 18px; }.form-card-heading h2, .login-card h2 { font-size: 21px; }
+	.patient-fields-grid { gap: 13px 11px; }.patient-field label { font-size: 9px; }.patient-field .form-control, .patient-field .form-select { font-size: 10px; }
+	.patient-page-footer { width: calc(100% - 32px); }
+	.login-layout { width: min(100% - 32px, 520px); min-height: auto; grid-template-columns: 1fr; gap: 10px; padding: 32px 0; }
+	.login-welcome { min-height: 0; padding: 0 0 10px; }.login-welcome h1 { max-width: 310px; margin: 10px 0 6px; font-size: 31px; }.login-welcome > p { margin: 0; font-size: 11px; }.login-decoration { display: none; }.login-card { padding: 23px 19px; }
+	.booking-layout { width: calc(100% - 32px); margin: 28px auto 35px; }.booking-heading h1 { font-size: 28px; }.booking-heading p { max-width: 350px; line-height: 1.6; }
+	.booking-section { padding: 20px 16px; }.booking-test-list { grid-template-columns: 1fr; }.booking-submit-row { align-items: stretch; flex-direction: column; padding: 17px 16px; }.booking-submit-row .button { width: 100%; }
+	.appointment-consent { margin: 17px 16px 0; }
+}
+
+@media (max-width: 420px) {
+	.patient-fields-grid { grid-template-columns: 1fr; }
+	.field-full { grid-column: auto; }
+	.form-card-heading { align-items: flex-start; }
+	.step-label { font-size: 7px; }
+	.appointment-user { gap: 9px; font-size: 9px; }
+	.booking-fields { grid-template-columns: 1fr; }
+}
