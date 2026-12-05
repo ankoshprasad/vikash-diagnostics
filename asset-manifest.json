@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/vikash-diagnostics/static/css/main.519acaee.css",
+    "main.js": "/vikash-diagnostics/static/js/main.60dffc3a.js",
+    "static/js/498.696c3cc1.chunk.js": "/vikash-diagnostics/static/js/498.696c3cc1.chunk.js",
+    "static/js/404.12356d64.chunk.js": "/vikash-diagnostics/static/js/404.12356d64.chunk.js",
+    "static/js/598.89255bbe.chunk.js": "/vikash-diagnostics/static/js/598.89255bbe.chunk.js",
+    "static/js/787.094b6a56.chunk.js": "/vikash-diagnostics/static/js/787.094b6a56.chunk.js",
+    "index.html": "/vikash-diagnostics/index.html",
+    "main.519acaee.css.map": "/vikash-diagnostics/static/css/main.519acaee.css.map",
+    "main.60dffc3a.js.map": "/vikash-diagnostics/static/js/main.60dffc3a.js.map",
+    "498.696c3cc1.chunk.js.map": "/vikash-diagnostics/static/js/498.696c3cc1.chunk.js.map",
+    "404.12356d64.chunk.js.map": "/vikash-diagnostics/static/js/404.12356d64.chunk.js.map",
+    "598.89255bbe.chunk.js.map": "/vikash-diagnostics/static/js/598.89255bbe.chunk.js.map",
+    "787.094b6a56.chunk.js.map": "/vikash-diagnostics/static/js/787.094b6a56.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.519acaee.css",
+    "static/js/main.60dffc3a.js"
+  ]
+}
